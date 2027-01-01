@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>for the birds</title>
+<meta name="description" content="for the birds: ambient ve experimental müzik yapan bir grup. Üyeler ve çalınabilen kuşlar.">
+<meta property="og:title" content="for the birds">
+<meta property="og:description" content="Ambient ve experimental müzik.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e3271c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700&display=swap">
+<style>
+:root{--red:#e3271c;--ink:#0a0a0a;--pad:clamp(16px,2.2vw,32px);--gap:clamp(16px,2vw,28px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--red);color:var(--ink);color-scheme:light;font:500 17px/1.4 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2{font-weight:700;letter-spacing:-.045em}
+h2{font-size:clamp(2.5rem,7vw,6.5rem);line-height:.92}
+/* Dört sütunlu ızgara bütün sayfayı taşır */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gap);padding-inline:var(--pad)}
+
+.hero{position:relative;height:max(640px,100svh);max-height:1100px;background:var(--red);overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+.strip{position:relative;padding-top:24px;pointer-events:none;align-items:start}
+.strip a,.strip button{pointer-events:auto}
+.strip p{max-width:27ch;color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:0 clamp(8px,.75vw,16px);margin-top:-10px}
+nav a{padding:10px 0;font-weight:700;text-decoration:none}
+nav a:hover{text-decoration:underline}
+#lang{margin:0 -12px 0 auto;min-height:0;padding:10px 12px;background:none;color:#fff;line-height:1.4}
+#lang:hover{background:none;color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+h1{position:relative;pointer-events:none;color:#fff;padding-left:var(--pad);margin:clamp(20px,4vh,44px) 0 0 -.05em;font-size:min(15vw,23vh,15rem);line-height:.8;letter-spacing:-.045em}
+h1 span{display:block}
+/* Logo: yazıyla aynı ölçüye bağlı, "the" satırına oturur */
+.logo{position:absolute;left:calc(var(--pad) + 1.58em);top:.69em;width:1.45em;height:auto;fill:currentColor}
+button{font:700 17px/1 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;min-height:48px;padding:0 20px;border:0;border-radius:0;background:var(--ink);color:#fff;cursor:pointer;justify-self:start}
+button:hover{background:#fff;color:var(--ink)}
+.b{cursor:pointer;outline:none}
+.b .hit{fill:transparent}
+.b:focus-visible .hit{stroke:#fff;stroke-width:4}
+.k{fill:var(--ink)}.w{fill:#fff}.r{fill:var(--red)}
+.who .m{fill:var(--red)}
+.b.on .k{fill:#fff}.b.on .w{fill:var(--ink)}
+
+.about{background:var(--ink);color:#fff;padding-block:clamp(56px,8vw,120px);row-gap:clamp(48px,8vw,120px)}
+.about h2{grid-column:1/-1;font-size:clamp(2.1rem,6.2vw,6rem);line-height:.98}
+.about p{max-width:36ch}
+.about p:nth-of-type(1){grid-column:2}
+
+.who{background:#fff;padding-block:clamp(56px,7vw,104px)}
+.who h2{padding-inline:var(--pad)}
+.who ul{list-style:none;margin-top:clamp(40px,6vw,88px);row-gap:56px;position:relative}
+.hint{padding-inline:var(--pad);margin-top:20px}
+.hint .touch{display:none}
+@media(hover:none){.hint .touch{display:inline}.hint .mouse{display:none}}
+.perch{--h:clamp(150px,21vw,300px);position:relative;height:var(--h);display:grid;grid-template:100%/100%;align-items:end;justify-items:start;cursor:default;outline-offset:-6px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;border-bottom:14px solid var(--ink);margin-right:calc(var(--gap)*-1 - 1px)}
+@media(min-width:801px){
+ .who li:nth-child(4n) .perch{margin-right:calc(var(--pad)*-1)}
+ .who li:nth-child(4n+1) .perch{margin-left:calc(var(--pad)*-1);padding-left:var(--pad)}
+}
+.perch>*{grid-area:1/1}
+/* Bekleme süresi: tel soldan sağa kırmızıyla dolar */
+.perch::after{content:"";position:absolute;inset:auto 0 -14px;height:14px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.perch.hold::after{transform:none;transition:transform var(--wait) linear}
+.face{height:100%;aspect-ratio:1;max-width:100%;overflow:hidden;background:var(--red);color:#fff;clip-path:circle(0 at 50% 55%);transition:clip-path .45s cubic-bezier(.6,0,.2,1);pointer-events:none}
+.open .face{clip-path:circle(80% at 50% 55%)}
+.face img{display:block;width:100%;height:100%;object-fit:cover}
+.face b{display:flex;align-items:flex-end;height:100%;padding:0 0 .04em .03em;font-size:calc(var(--h)*.66);line-height:.8;letter-spacing:-.07em}
+.perch svg{transition:opacity .15s .1s}
+.open svg{opacity:0}
+.perch svg{height:92%;max-width:84%;margin-bottom:-2.2%;overflow:visible}
+h3{font-size:clamp(1.3rem,2.2vw,2rem);line-height:1.02;letter-spacing:-.03em;margin-top:18px}
+.who li p{max-width:30ch;margin-top:10px}
+
+/* Sahneler: her konser ayrı bir dizilim */
+.shows{background:var(--ink);color:#fff;padding-block:clamp(56px,7vw,104px)}
+.shows h2,.shows .intro{grid-column:1/-1}
+.shows .intro{max-width:62ch;margin:20px 0 clamp(36px,5vw,72px)}
+.tabs{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.tabs button{background:none;color:#fff;text-align:left;padding:14px 0;height:auto;line-height:1.1;font-size:clamp(1.3rem,2.2vw,2rem);letter-spacing:-.03em;border-top:3px solid #fff;justify-self:stretch}
+.tabs button small{display:block;font-size:16px;font-weight:500;letter-spacing:0;margin-top:6px}
+.tabs button:hover{text-decoration:underline;text-decoration-thickness:2px}
+.tabs button[aria-pressed=true]{background:var(--red);border-color:var(--red);padding-inline:14px;text-decoration:none}
+.right{grid-column:2/-1}
+.stage{position:relative;overflow:hidden;margin-right:calc(var(--pad)*-1)}
+.stage i{position:absolute;inset-inline:0;background:#fff}
+.stage i.hum{animation:hum .9s linear}
+@keyframes hum{0%,100%{transform:none}8%,32%,56%,80%{transform:translateY(4px) scaleY(1.1)}20%,44%,68%,92%{transform:translateY(-3px)}}
+.sb{position:absolute;left:0;top:0;min-height:0;padding:0;background:none;color:#fff;display:flex;align-items:flex-end;gap:11px;text-align:left;font-weight:500;font-size:15px;line-height:1.12;transition:transform .9s cubic-bezier(.5,0,.15,1),opacity .4s,visibility 0s}
+.sb:hover{background:none;color:#fff}
+.sb svg{flex:none;overflow:visible}
+.sb span{padding-bottom:10px}
+.sb b{display:block;font-weight:700}
+.sb .k{fill:#fff}.sb .w{fill:var(--ink)}.sb .m{fill:var(--red)}
+.sb.on .k{fill:var(--red)}.sb.on .m{fill:#fff}
+.sb.away{opacity:0;visibility:hidden;transition:transform .9s cubic-bezier(.5,0,.8,.4),opacity .4s .4s,visibility 0s .9s}
+.under{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:32px}
+.under button{background:var(--red)}.under button:hover{background:#fff}
+
+footer{background:var(--red);padding-block:clamp(56px,7vw,104px) 32px;row-gap:clamp(40px,6vw,88px)}
+footer h2{grid-column:1/-1;color:#fff}
+.links{grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:clamp(16px,2vw,28px);align-items:baseline;margin:0}
+.links dt{grid-column:1}
+.links dd{grid-column:2/-1;margin:0;font-weight:700;font-size:clamp(25px,3.5vw,54px);line-height:1.1;letter-spacing:-.03em}
+.links a{text-decoration:none}
+.links .ig{letter-spacing:.05em}
+.links a:hover{color:#fff}
+footer .up{font-weight:700;justify-self:start}
+@media(max-width:800px){
+ .hero{display:flex;flex-direction:column}
+ #scene{height:calc(100% - 214px)}
+ .strip{display:contents}
+ nav{order:-1;position:relative;z-index:1;padding:8px var(--pad) 0;margin:0;column-gap:min(16px,3.4vw)}
+ h1{font-size:min(24vw,12vh);margin-top:12px}
+ .play{position:absolute;inset:auto 0 0;height:214px;background:var(--ink);padding:18px var(--pad) 62px;display:flex;flex-direction:column;align-items:flex-start}
+ .play p{color:#fff;max-width:none}
+ .play button{margin-top:auto;background:var(--red);pointer-events:auto}
+ .about p,.about p:nth-of-type(1){grid-column:2/-1}
+ .about{row-gap:24px}.about h2{margin-bottom:16px}
+ .who ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .who li:nth-child(odd) .perch{margin-left:calc(var(--pad)*-1);padding-left:var(--pad)}
+ .right,.tabs{grid-column:1/-1}
+ .tabs{margin-bottom:32px}.tabs button{padding-block:12px}
+ .who li:nth-child(even) .perch{margin-right:calc(var(--pad)*-1)}
+ .links{row-gap:4px}.links dt,.links dd{grid-column:1/-1}.links dd+dt{margin-top:20px}footer .up{grid-column:1/-1}
+}
+@media(max-width:360px){nav{column-gap:9px}nav a,#lang{font-size:15px}}
+@media(min-width:801px){.play{display:contents}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.face,.perch svg,.sb,.sb.away{transition:none}.stage i.hum{animation:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg id="scene" role="group" aria-label="Beş telin üstünde çalınabilen kuşlar" data-en-label="Playable birds on five wires"></svg>
+  <div class="strip grid">
+    <div class="play">
+      <p data-en="We make ambient and experimental music.">Ambient ve experimental müzik yapan bir grubuz.</p>
+      <p data-en="Touch a bird to hear it.">Bir kuşa dokunun, çalsın.</p>
+      <button id="wind" aria-pressed="false" data-en="Leave it to the birds">Kuşlara bırak</button>
+    </div>
+    <nav aria-label="Sayfa" data-en-label="Page"><a href="#biz" data-en="About">Biz</a><a href="#uyeler" data-en="Members">Üyeler</a><a href="#iletisim" data-en="Contact">İletişim</a><button id="lang"></button></nav>
+  </div>
+  <h1 aria-label="for the birds"><span>for</span><span>the</span><span>birds</span><svg class="logo" viewBox="124 208 381 230" aria-hidden="true"><path fill-rule="evenodd" d="M346.9 308.1C398.6 255.5 444.5 249.9 504.2 295.2C485.3 297.8 467.9 300.7 452.1 312.4C429.3 329.3 417.1 355.8 400.1 377.8C350.7 441.7 268.6 451.6 198.8 417.8C236.1 411.2 264.4 397.9 292.1 371.8C229.4 337.9 223.7 272.1 170.1 237.8C156.2 228.9 140.6 223.8 124.9 219C185.9 201.3 240 206.7 289.1 250.6C309.4 268.7 326.5 290 346.9 308.1ZM171.7 222.9C186.2 232.3 199 242.6 210 255.9C242.1 294.3 253.3 337.4 302 361.7C314.5 347.6 326.2 333 338.1 318.4C280.3 266 260.4 220 171.7 222.9ZM357.4 316.7C374.2 328.2 390.7 335 410.7 338.6C427.7 314.8 442.1 300.1 469 288C423.6 267.3 389.9 282.3 357.4 316.7ZM315.7 366.6C345.5 372.9 372 365.4 397.4 349.8C379.5 344.7 364 337.4 348.6 327.1C337.5 340.2 327 353.6 315.7 366.6ZM305.2 377.6C287.2 395.4 267.5 408.5 244.7 419.5C302.1 429.5 351 417.9 388.5 370.6C357.5 383 337.8 384.9 305.2 377.6Z"/><circle cx="350.8" cy="248.9" r="15.2"/></svg></h1>
+</header>
+
+<main>
+<section class="about grid" id="biz">
+  <h2 data-en="“For the birds” means not worth taking seriously. We take birds seriously.">İngilizcede “for the birds”, ciddiye almaya değmez demek. Biz kuşları ciddiye alıyoruz.</h2>
+    <p data-en="Our ambient side is slow: long tones, few notes, plenty of space. Like the air in a room, it is music you can be inside without noticing.">Ambient tarafımız yavaş: uzayan sesler, az nota, bol boşluk. Bir odanın havası gibi, fark etmeden içinde durabileceğiniz bir müzik.</p>
+    <p data-en="Our experimental side disturbs that air. How far can a sound stretch, when does it turn into noise, and when does noise become melody again? Our pieces circle these questions.">Experimental tarafımız o havayı bozuyor. Bir ses nereye kadar esner, ne zaman gürültüye dönüşür, gürültü ne zaman yeniden melodi olur? Parçalarımız bu soruların etrafında dolaşıyor.</p>
+</section>
+
+<section class="who" id="uyeler">
+  <h2 data-en="On the wires">Teldekiler</h2>
+  <p class="hint"><span class="mouse" data-en="Rest your cursor on a bird and it gives way to the member.">Bir kuşun üzerinde bekleyin, yerini üyeye bıraksın.</span><span class="touch" data-en="Press and hold a bird and it gives way to the member.">Bir kuşa basılı tutun, yerini üyeye bıraksın.</span></p>
+  <ul id="list" class="grid"></ul>
+</section>
+
+</main>
+
+<footer id="iletisim" class="grid">
+  <h2 data-en="Write to us">Bize yazın</h2>
+  <!-- Yeni bağlantı eklemek için bir <dt>/<dd> çifti kopyalayın -->
+  <dl class="links">
+   <dt data-en="Email">E-posta</dt><dd><a href="mailto:forthebirds.synthproject@gmail.com">forthebirds.synthproject<wbr>@gmail.com</a></dd>
+   <dt>Instagram</dt><dd><a class="ig" href="https://www.instagram.com/___forthebirds___/" target="_blank" rel="noopener">@___forthebirds___</a></dd>
+  </dl>
+  <a class="up" href="#scene" data-en="Back to the wires">Tellere dön</a>
+</footer>
+
+<script>
+{
+/* DİL: sayfadaki metinlerin İngilizcesi yanlarındaki data-en içinde durur.
+   Türkçeyi değiştirince data-en'i de değiştirin. ?en ile biten bağlantı İngilizce açılır. */
+let lang='tr';
+try{lang=localStorage.getItem('dil')||'tr'}catch(e){}
+if(new URLSearchParams(location.search).has('en'))lang='en';
+const T=(tr,en)=>lang==='en'&&en?en:tr;
+const onLang=[]; // dil değişince kendini yenileyen bölümler
+
+/* ÜYELER: burayı kendi bilgilerinizle değiştirin. Satır ekleyip silebilirsiniz.
+   id: sahnelerde kullanılan kısa ad, değiştirmeyin
+   kus: baykus, serce, saksagan, kirlangic, balikcil, karga, ibibik, kumru
+   en: yazının İngilizcesi
+   foto: isteğe bağlı, kare poster portresi (uyeler klasöründe). Yoksa baş harfler görünür. */
+const members=[
+ {id:'rodi',ad:'Rodi',kus:'baykus',foto:'uyeler/rodi.png'},
+ {id:'u2',ad:'Cem',kus:'serce',foto:'uyeler/cem.png'},
+ {id:'u3',ad:'Aka',kus:'saksagan',foto:'uyeler/aka.png'},
+ {id:'u4',ad:'Fatih',kus:'kirlangic',foto:'uyeler/fatih.png'},
+ {id:'u5',ad:'Ege Ö.',kus:'balikcil',foto:'uyeler/ege-o.png'},
+ {id:'u6',ad:'Ege D.',kus:'karga',foto:'uyeler/ege-d.png'},
+ {id:'u7',ad:'Axell',kus:'ibibik',foto:'uyeler/axell.png'},
+ {id:'u8',ad:'Azer',kus:'kumru',foto:'uyeler/azer.png'}
+];
+
+// Açılıştaki diziliş: [üye id, tel]. Tel 1 en tiz, 5 en pes
+const shows=[{dizilim:[['rodi',4],['u2',1],['u3',2],['u4',3],['u5',5],['u6',4],['u7',2],['u8',3]]}];
+
+// Kuş çizimleri: daire, çeyrek daire ve üçgen. 100x100 kutu, ayaklar y=98'de
+// k: gövde, w: beyaz, r: kırmızı
+const legs=(a,b,y)=>`<path class="k" d="M${a-2} ${y}h4V98h-4zM${b-2} ${y}h4V98h-4z"/>`;
+const birds={
+ serce:legs(46,57,78)+`<path class="k" d="M28 48 0 82 12 92 46 82Z"/><circle class="k" cx="52" cy="58" r="27"/><path class="k" d="M76 44 97 54 78 64Z"/><path class="w m" d="M30 62H62A16 16 0 0 1 30 62Z"/><circle class="w" cx="64" cy="48" r="4.5"/>`,
+ saksagan:legs(60,72,74)+`<path class="k" d="M46 46-8 90 4 100 52 78Z"/><path class="k" d="M86 48V22A56 56 0 0 0 30 78H56A30 30 0 0 1 86 48Z"/><path class="k" d="M85 22H86L104 32 86 42H85Z"/><path class="w m" d="M86 78V48A30 30 0 0 0 56 78Z"/><circle class="w" cx="75" cy="35" r="4.5"/>`,
+ kirlangic:legs(54,64,70)+`<path class="k" d="M46 36-4 78 46 66ZM48 50 14 97 62 74Z"/><path class="k" d="M44 74V34A21 21 0 0 1 86 34V38H62V68A40 40 0 0 1 46 74Z"/><path class="k" d="M84 24 103 33 85 40Z"/><path class="w m" d="M62 38H86A24 24 0 0 1 62 62Z"/><circle class="w" cx="74" cy="28" r="4.5"/>`,
+ baykus:legs(40,60,84)+`<path class="k" d="M18 8 50 26 82 8V56A32 32 0 0 1 18 56Z"/><path class="w" d="M22 42A13 13 0 0 1 48 42ZM52 42A13 13 0 0 1 78 42Z"/><path class="r" d="M43 50H57L50 63Z"/>`,
+ balikcil:legs(36,47,68)+`<path class="k" d="M8 46H66A29 27 0 0 1 8 46ZM56 48V14H66V48Z"/><circle class="k" cx="65" cy="14" r="11"/><path class="k" d="M72 5 102 16 72 23Z"/><path class="w m" d="M22 46H52A15 15 0 0 1 22 46Z"/><circle class="w" cx="67" cy="12" r="3.6"/>`,
+ karga:legs(48,60,78)+`<path class="k" d="M-6 92 42 30 84 30V42A42 42 0 0 1 42 84L10 98Z"/><circle class="k" cx="66" cy="30" r="19"/><path class="k" d="M80 15 104 32 80 43Z"/><path class="w m" d="M30 68 66 50 58 74Z"/><circle class="w" cx="72" cy="26" r="4.5"/>`,
+ ibibik:legs(42,53,80)+`<path class="k" d="M26 58-6 84 6 95 42 82ZM30 56 50 34H75L68 66Z"/><circle class="k" cx="47" cy="62" r="22"/><circle class="k" cx="62" cy="36" r="14"/><path class="k" d="M72 29 101 41 72 43ZM50 34 22 14 41 16 38-2 54 9 62-6 70 26Z"/><path class="w m" d="M28 56H58V62H28ZM30 68H56V74H30Z"/><circle class="w" cx="66" cy="34" r="3.8"/>`,
+ kumru:legs(42,54,76)+`<path class="k" d="M10 42H82A36 37 0 0 1 10 42ZM-8 42H20V60L-8 54Z"/><circle class="k" cx="68" cy="34" r="17"/><path class="k" d="M83 27 98 35 83 41Z"/><path class="w m" d="M22 48H58A18 18 0 0 1 22 48Z"/><circle class="w" cx="73" cy="30" r="4.5"/>`
+};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const initials=n=>n.trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toLocaleUpperCase('tr');
+document.getElementById('list').innerHTML=members.map(m=>`<li><div class="perch" role="button" tabindex="0" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true">${birds[m.kus]||birds.serce}</svg><div class="face">${m.foto?`<img src="${esc(m.foto)}" alt="" loading="lazy" draggable="false">`:`<b>${esc(initials(m.ad))}</b>`}</div></div><div><h3>${esc(m.ad)}</h3><p></p></div></li>`).join('');
+
+/* Kuştan üyeye geçiş: fareyle bekleyince, dokunmatikte uzun basınca */
+const WAIT={mouse:1500,touch:600}; // milisaniye
+const perches=[...document.querySelectorAll('.perch')];
+onLang.push(()=>perches.forEach((el,i)=>{
+ const m=members[i],p=el.parentNode.querySelector('p');
+ el.setAttribute('aria-label',m.ad+T(': portreyi göster',': show portrait'));
+ p.textContent=T(m.yazi||'',m.en);p.hidden=!p.textContent;
+}));
+const show=(el,on)=>{el.classList.toggle('open',on);el.setAttribute('aria-pressed',on)};
+const only=el=>perches.forEach(p=>show(p,p===el));
+perches.forEach(el=>{
+ let timer=0,x=0,y=0,wasOpen=false,opened=false;
+ const cancel=()=>{clearTimeout(timer);timer=0;el.classList.remove('hold')};
+ const hold=ms=>{cancel();el.style.setProperty('--wait',ms+'ms');el.classList.add('hold');timer=setTimeout(()=>{cancel();opened=true;only(el)},ms)};
+ el.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')hold(WAIT.mouse)});
+ el.addEventListener('pointerleave',e=>{cancel();if(e.pointerType!=='touch')show(el,false)});
+ el.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='touch')return;
+  x=e.clientX;y=e.clientY;opened=false;wasOpen=el.classList.contains('open');
+  if(!wasOpen)hold(WAIT.touch);
+ });
+ el.addEventListener('pointermove',e=>{if(e.pointerType==='touch'&&timer&&Math.hypot(e.clientX-x,e.clientY-y)>10)cancel()});
+ el.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')return;cancel();if(wasOpen&&!opened)show(el,false)});
+ el.addEventListener('pointercancel',cancel);
+ el.addEventListener('contextmenu',e=>e.preventDefault());
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)el.classList.contains('open')?show(el,false):only(el)}else if(e.key==='Escape')show(el,false)});
+});
+// Dışarı dokununca kuş geri gelir
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!e.target.closest('.perch'))only(null)});
+
+/* Sahne: beş tel bir porte, kuşlar nota */
+const svg=document.getElementById('scene'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+// Her telde kuşların konabileceği yerler (soldan sağa oran)
+const spots=[[.6,.84,.13],[.3,.7,.52],[.47,.88,.68],[.62,.78,.95],[.94,.8]];
+const byId=id=>members.findIndex(m=>m.id===id);
+const lineup=show=>show.dizilim.filter(d=>byId(d[0])>=0).map(([id,tel,cal])=>({m:byId(id),tel:tel-1,cal}));
+const used=[0,0,0,0,0];
+const notes=lineup(shows[0]).map(d=>{const x=spots[d.tel][used[d.tel]++%spots[d.tel].length];return[x,d.tel,members[d.m].kus,x<.65?1:-1,d]});
+const names=[0,1,2,3,4];
+const amp=[0,0,0,0,0],at=[.5,.5,.5,.5,.5];
+const thick=[3,6,11,18,28]; // teller aşağı indikçe kalınlaşır, sesler pesleşir
+let W=0,Hh=0,small=false,wires=[],els=[],raf=0;
+const wy=(i,u,t)=>{
+ const a=small?.86+i*.08:.9+i*.1,b=small?.56+i*.09:.2+i*.15;
+ const env=Math.sin(Math.PI*u)*Math.exp(-(((u-at[i])*3)**2));
+ return Hh*(a+(b-a)*u)+amp[i]*env*Math.sin(t*.028+u*22);
+};
+const w=i=>thick[i]*(small?.55:Math.min(1,W/1200));
+function frame(t){
+ wires.forEach((el,i)=>{let d='';for(let k=-1;k<=61;k++)d+=(k>-1?'L':'M')+(k/60*W).toFixed(1)+' '+wy(i,k/60,t).toFixed(1);el.setAttribute('d',d)});
+ els.forEach((e,k)=>{const[x,i,,f]=notes[k],s=e.size/100;e.setAttribute('transform',`translate(${x*W} ${wy(i,x,t)-w(i)/2+1}) scale(${s*f} ${s}) translate(-54 -98)`)});
+ raf=0;let live=false;
+ for(let i=0;i<5;i++){amp[i]*=.975;if(amp[i]>.15)live=true;else amp[i]=0}
+ if(live)raf=requestAnimationFrame(frame);
+}
+function draw(){
+ W=svg.clientWidth;Hh=svg.clientHeight;if(!W)return;
+ small=innerWidth<=800;
+ svg.innerHTML=names.map((_,i)=>`<path class="wire" fill="none" stroke="#0a0a0a" stroke-width="${w(i)}"/>`).join('')
+ +notes.map((n,k)=>`<g class="b" role="button" tabindex="0" data-k="${k}" aria-label="${esc(members[n[4].m].ad)}${T(': çal',': play')}"><rect class="hit" x="-4" y="4" width="108" height="98"/><title>${esc(members[n[4].m].ad)}</title>${birds[n[2]]||birds.serce}</g>`).join('');
+ wires=[...svg.querySelectorAll('.wire')];els=[...svg.querySelectorAll('.b')];
+ els.forEach(e=>e.size=small?Math.min(50,Hh*.075):Math.min(96,Hh*.105));
+ cancelAnimationFrame(raf);frame(0);
+}
+
+/* Ses: tarayıcıda üretilir. Notalar yankısıyla birlikte önceden hazırlanır,
+   dokununca yalnızca hazır kayıt çalar. Böylece telefon yetişemeyip cızırdamaz. */
+let ac,bus,windGain,ir;
+// Her üyenin kendi tınısı var; nota, durduğu telden ve sahnenin akorundan gelir
+const voices=[['triangle','sine'],['sine','sine'],['sawtooth','triangle'],['triangle','triangle'],['sine','triangle'],['square','sine'],['sine','sawtooth'],['triangle','square']];
+const DEF=[587.33,440,349.23,261.63,174.61];
+const LEN=6,PEAK=.26,MAX=6; // saniye, nota başına tepe seviye, aynı anda en çok nota
+const ready=new Map(),playing=[];
+function audio(){
+ if(ac)return;
+ ac=new(window.AudioContext||window.webkitAudioContext)({latencyHint:.12});
+ // Yumuşak tavan: .7'ye kadar dokunmaz, üstünü kırpmadan yuvarlar
+ const lim=ac.createWaveShaper(),c=new Float32Array(2049);
+ for(let i=0;i<2049;i++){const x=(i/1024-1)*2,a=Math.abs(x);c[i]=Math.sign(x)*(a<.7?a:.7+.25*Math.tanh((a-.7)/.25))}
+ lim.curve=c;const pre=ac.createGain();pre.gain.value=.5;
+ bus=ac.createGain();bus.connect(pre);pre.connect(lim);lim.connect(ac.destination);
+ const nb=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),nd=nb.getChannelData(0);
+ for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+ const src=ac.createBufferSource(),f=ac.createBiquadFilter(),lp=ac.createBiquadFilter(),lfo=ac.createOscillator(),lg=ac.createGain();
+ src.buffer=nb;src.loop=true;f.type='bandpass';f.frequency.value=380;f.Q.value=1.4;lp.type='lowpass';lp.frequency.value=700;
+ lfo.frequency.value=.07;lg.gain.value=160;lfo.connect(lg);lg.connect(f.frequency);
+ windGain=ac.createGain();windGain.gain.value=0;
+ src.connect(f);f.connect(lp);lp.connect(windGain);windGain.connect(bus);src.start();lfo.start();
+}
+// Yankı: zamanla koyulaşan gürültü, hışırtısız
+function impulse(sr){
+ if(ir)return ir;
+ const n=Math.floor(sr*2.2);ir=[];
+ for(let c=0;c<2;c++){const d=new Float32Array(n);let a=0,b=0;
+  for(let i=0;i<n;i++){const u=i/n,k=1-Math.exp(-2*Math.PI*(2600-2000*u)/sr);a+=k*(Math.random()*2-1-a);b+=k*(a-b);d[i]=b*(1-u)**3*Math.min(1,i/(sr*.01))}
+  ir.push(d)}
+ return ir;
+}
+function make(base,m){
+ const key=base+'/'+m%voices.length;
+ if(ready.has(key))return ready.get(key);
+ const sr=24000,O=window.OfflineAudioContext||window.webkitOfflineAudioContext,o=new O(2,Math.floor(sr*LEN),sr);
+ const g=o.createGain(),f=o.createBiquadFilter(),hp=o.createBiquadFilter(),rev=o.createConvolver(),wet=o.createGain(),v=voices[m%voices.length];
+ f.type='lowpass';f.frequency.setValueAtTime(base*5,0);f.frequency.exponentialRampToValueAtTime(base*1.2,4);
+ hp.type='highpass';hp.frequency.value=120; // küçük hoparlörü titreten derin bas
+ g.gain.setValueAtTime(0,0);g.gain.linearRampToValueAtTime(1,.09);g.gain.exponentialRampToValueAtTime(.004,5);g.gain.linearRampToValueAtTime(0,5.1);
+ [[v[0],-5,1,.4],[v[1],6,1,.4],['sine',0,.5,.2]].forEach(([type,det,r,lv])=>{const s=o.createOscillator(),q=o.createGain();s.type=type;s.frequency.value=base*r;s.detune.value=det;q.gain.value=lv;s.connect(q);q.connect(f);s.start(0);s.stop(5.1)});
+ const h=impulse(sr),b=o.createBuffer(2,h[0].length,sr);b.getChannelData(0).set(h[0]);b.getChannelData(1).set(h[1]);
+ rev.buffer=b;wet.gain.value=.55;
+ f.connect(g);g.connect(hp);hp.connect(o.destination);hp.connect(rev);rev.connect(wet);wet.connect(o.destination);
+ const p=new Promise((ok,no)=>{o.oncomplete=e=>ok(e.renderedBuffer);const r=o.startRendering();if(r&&r.catch)r.catch(no)}).then(buf=>{
+  const ch=[buf.getChannelData(0),buf.getChannelData(1)],n=buf.length,fade=Math.floor(sr*.4);let top=1e-6;
+  for(const d of ch)for(let i=0;i<n;i++){const a=Math.abs(d[i]);if(a>top)top=a}
+  for(const d of ch)for(let i=0;i<n;i++)d[i]*=PEAK/top*Math.min(1,(n-1-i)/fade);
+  return buf});
+ ready.set(key,p);p.catch(()=>ready.delete(key));
+ if(ready.size>16)ready.delete(ready.keys().next().value);
+ return p;
+}
+function hush(p,s){const t=ac.currentTime;p.g.gain.cancelScheduledValues(t);p.g.gain.setTargetAtTime(0,t,s);p.src.stop(t+s*7)}
+// rate: hazır notayı başka perdede çalar, vel: şiddet, soft: aynı kuşun önceki sesi ne kadar yavaş çekilsin
+function tone(base,m,rate=1,vel=1,soft=.05){
+ try{audio()}catch(e){return}
+ if(ac.state!=='running')ac.resume();
+ const id=base+'/'+m;
+ make(base,m).then(buf=>{
+  // Aynı kuşun eski sesi ve sınırı aşan en eski nota yumuşakça çekilir
+  for(let i=playing.length;i--;)if(playing[i].id===id)hush(playing.splice(i,1)[0],soft);
+  while(playing.length>=MAX)hush(playing.shift(),Math.max(.12,soft));
+  const src=ac.createBufferSource(),g=ac.createGain(),p={id,src,g};
+  src.buffer=buf;src.playbackRate.value=rate;g.gain.value=vel;src.connect(g);g.connect(bus);src.start();playing.push(p);
+  src.onended=()=>{g.disconnect();const i=playing.indexOf(p);if(i>=0)playing.splice(i,1)};
+ }).catch(()=>{});
+}
+// Açılıştaki notaları sayfa boştayken sırayla hazırla
+async function warm(){
+ try{audio();for(const n of [...notes])await make((shows[0].akor||DEF)[n[1]],n[4].m)}catch(e){}
+}
+addEventListener('load',()=>setTimeout(warm,600));
+function pluck(k,rate,vel,soft){
+ const i=notes[k][1];
+ tone((shows[0].akor||DEF)[i],notes[k][4].m,rate,vel,soft);
+ els[k].classList.add('on');setTimeout(()=>els[k]?.classList.remove('on'),1400);
+ if(!calm.matches){amp[i]=Math.max(amp[i],15*(vel||1));at[i]=notes[k][0];if(!raf)raf=requestAnimationFrame(frame)}
+}
+svg.addEventListener('click',e=>{const b=e.target.closest('.b');if(b)pluck(+b.dataset.k)});
+svg.addEventListener('keydown',e=>{const b=e.target.closest('.b');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pluck(+b.dataset.k)}});
+
+// Kendi kendine çalma: aynı anda tek düğme çalar
+let player=null;
+function stop(){
+ if(!player)return;
+ clearTimeout(player.t);player.btn.textContent=player.label;player.btn.setAttribute('aria-pressed','false');player=null;
+ windGain?.gain.setTargetAtTime(0,ac.currentTime,.6);
+}
+// next() bir adım çalar ve sonraki adıma kaç milisaniye kaldığını söyler
+function auto(btn,next,wait){
+ const same=player?.btn===btn;stop();if(same)return;
+ try{audio();ac.resume()}catch(e){return}
+ const me=player={btn,label:btn.textContent,t:0};
+ btn.textContent=T('Sustur','Hush');btn.setAttribute('aria-pressed','true');
+ windGain.gain.setTargetAtTime(.05,ac.currentTime,1.5);
+ let due=0;
+ const step=()=>{
+  const now=performance.now();if(!due||now-due>400)due=now; // geciken adımları üst üste yığma
+  due+=next();me.t=setTimeout(step,Math.max(0,due-performance.now()));
+ };
+ Promise.resolve(wait).then(()=>{if(player===me)step()});
+}
+const scatter=(count,hit)=>{let last=-1;return()=>{const n=count();let k;do k=Math.floor(Math.random()*n);while(k===last&&n>1);last=k;hit(k);return 1100+Math.random()*2200}};
+
+/* Kuşlara bırak: her basışta yeni bir parça besteler.
+   Değişen: ton, dizi, akor sırası, tempo, ritim ve ezgi. Aynı kalan: kuşların sesi ve ağır akış. */
+const MODES=[[0,3,5,7,10],[0,2,3,7,9],[0,2,4,7,9],[0,2,5,7,10],[0,3,5,7,8]];
+const CHORDS=[[0,0,3,2],[0,2,1,3],[0,3,4,2],[0,4,2,3],[0,1,0,3],[0,3,0,4]];
+const RHYTHMS=['x..x..x.','x.x...x.','x...x.x.','x..x....','x.x.x...','x....xx.'];
+const any=a=>a[Math.floor(Math.random()*a.length)],odds=p=>Math.random()<p;
+let lastPiece='';
+function compose(){
+ let mode,root,chords;
+ do{mode=any(MODES);root=Math.floor(Math.random()*12);chords=any(CHORDS)}while(lastPiece===root+'/'+MODES.indexOf(mode));
+ lastPiece=root+'/'+MODES.indexOf(mode);
+ const beat=330+Math.random()*190; // yarım vuruş, ms
+ let rhythm=any(RHYTHMS),deg=Math.floor(Math.random()*4);
+ const walk=()=>{deg+=any([-2,-1,-1,1,1,2,3]);if(deg>6)deg-=4;if(deg<-1)deg+=3;return deg};
+ const motif=[deg,walk(),walk(),walk()];
+ const midi=d=>root+12*Math.floor(d/5)+mode[((d%5)+5)%5];
+ const fold=(n,lo,hi)=>{while(n<lo)n+=12;while(n>hi)n-=12;return n};
+ let step=0,lastBird=-1;
+ const sing=(n,vel)=>{
+  // Notaya en yakın sesli kuşlardan biri söyler
+  const f=440*2**((n-69)/12),near=notes.map((x,k)=>[k,12*Math.log2(f/(shows[0].akor||DEF)[x[1]])]);
+  let c=near.filter(x=>Math.abs(x[1])<=5&&x[0]!==lastBird);
+  if(!c.length)c=near.sort((a,b)=>Math.abs(a[1])-Math.abs(b[1])).slice(0,1);
+  const[k,semi]=any(c);lastBird=k;pluck(k,2**(semi/12),vel,.2);
+ };
+ return()=>{
+  const bar=Math.floor(step/8),pos=step%8,c=chords[bar%4],half=bar%8>=4;step++;
+  if(!pos&&(!(bar%2)||odds(.45)))sing(fold(midi(c)+48,49,58),.9);
+  if(pos===4&&odds(.3))sing(fold(midi(c+2)+60,59,68),.4);
+  if(bar%4===3){if(pos===2&&odds(.7))sing(fold(midi(c+4)+60,67,78),.5)} // nefes ölçüsü
+  else if(rhythm[pos]==='x'&&odds(.9)){
+   const i=rhythm.slice(0,pos).split('x').length-1,m=half?motif[3-i]:motif[i];
+   sing(fold(midi(m+c+(odds(.15)?1:0))+60,60,77),.55+Math.random()*.25);
+  }
+  if(step%64===0){motif[Math.floor(Math.random()*4)]=walk();if(odds(.5))rhythm=any(RHYTHMS);if(odds(.35))chords=any(CHORDS)}
+  return beat*(pos===7&&bar%4===3?1.5:1)*(.97+Math.random()*.06);
+ };
+}
+const wind=document.getElementById('wind');
+wind.addEventListener('click',()=>auto(wind,compose(),warm()));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+/* Dil düğmesi: her zaman öteki dili gösterir */
+const langBtn=document.getElementById('lang');
+const texts=[...document.querySelectorAll('[data-en]')].map(el=>[el,el.textContent]);
+const labels=[...document.querySelectorAll('[data-en-label]')].map(el=>[el,el.getAttribute('aria-label')]);
+function setLang(){
+ document.documentElement.lang=lang;
+ texts.forEach(([el,tr])=>el.textContent=T(tr,el.dataset.en));
+ labels.forEach(([el,tr])=>el.setAttribute('aria-label',T(tr,el.dataset.enLabel)));
+ langBtn.textContent=T('EN','TR');langBtn.lang=T('en','tr');langBtn.setAttribute('aria-label',T('EN: switch to English','TR: Türkçeye geç'));
+ if(player){player.label=player.btn.textContent;player.btn.textContent=T('Sustur','Hush')} // müzik kesilmez
+ onLang.forEach(f=>f());draw();
+}
+langBtn.addEventListener('click',()=>{lang=T('en','tr');try{localStorage.setItem('dil',lang)}catch(e){}setLang()});
+setLang();
+}
+</script>
+</body>
+</html>
