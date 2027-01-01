@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>for the birds</title>
-<meta name="description" content="for the birds: ambient ve experimental müzik yapan bir grup. Üyeler ve çalınabilen kuşlar.">
+<meta name="description" content="for the birds: ambient ve experimental müzik yapan bir grup. Üyeler, sahneler ve çalınabilen kuşlar.">
 <meta property="og:title" content="for the birds">
 <meta property="og:description" content="Ambient ve experimental müzik.">
 <link rel="canonical" href="https://forthebirdsband.com.tr/">
@@ -113,11 +113,11 @@ footer h2{grid-column:1/-1;color:#fff}
 footer .up{font-weight:700;justify-self:start}
 @media(max-width:800px){
  .hero{display:flex;flex-direction:column}
- #scene{height:calc(100% - 214px)}
+ #scene{height:calc(100% - 184px)}
  .strip{display:contents}
  nav{order:-1;position:relative;z-index:1;padding:8px var(--pad) 0;margin:0;column-gap:min(16px,3.4vw)}
  h1{font-size:min(24vw,12vh);margin-top:12px}
- .play{position:absolute;inset:auto 0 0;height:214px;background:var(--ink);padding:18px var(--pad) 62px;display:flex;flex-direction:column;align-items:flex-start}
+ .play{position:absolute;inset:auto 0 0;height:184px;background:var(--ink);padding:18px var(--pad);display:flex;flex-direction:column;align-items:flex-start}
  .play p{color:#fff;max-width:none}
  .play button{margin-top:auto;background:var(--red);pointer-events:auto}
  .about p,.about p:nth-of-type(1){grid-column:2/-1}
@@ -143,7 +143,7 @@ footer .up{font-weight:700;justify-self:start}
       <p data-en="Touch a bird to hear it.">Bir kuşa dokunun, çalsın.</p>
       <button id="wind" aria-pressed="false" data-en="Leave it to the birds">Kuşlara bırak</button>
     </div>
-    <nav aria-label="Sayfa" data-en-label="Page"><a href="#biz" data-en="About">Biz</a><a href="#uyeler" data-en="Members">Üyeler</a><a href="#iletisim" data-en="Contact">İletişim</a><button id="lang"></button></nav>
+    <nav aria-label="Sayfa" data-en-label="Page"><a href="#biz" data-en="About">Biz</a><a href="#uyeler" data-en="Members">Üyeler</a><a href="#sahneler" data-en="Shows">Sahneler</a><a href="#iletisim" data-en="Contact">İletişim</a><button id="lang"></button></nav>
   </div>
   <h1 aria-label="for the birds"><span>for</span><span>the</span><span>birds</span><svg class="logo" viewBox="124 208 381 230" aria-hidden="true"><path fill-rule="evenodd" d="M346.9 308.1C398.6 255.5 444.5 249.9 504.2 295.2C485.3 297.8 467.9 300.7 452.1 312.4C429.3 329.3 417.1 355.8 400.1 377.8C350.7 441.7 268.6 451.6 198.8 417.8C236.1 411.2 264.4 397.9 292.1 371.8C229.4 337.9 223.7 272.1 170.1 237.8C156.2 228.9 140.6 223.8 124.9 219C185.9 201.3 240 206.7 289.1 250.6C309.4 268.7 326.5 290 346.9 308.1ZM171.7 222.9C186.2 232.3 199 242.6 210 255.9C242.1 294.3 253.3 337.4 302 361.7C314.5 347.6 326.2 333 338.1 318.4C280.3 266 260.4 220 171.7 222.9ZM357.4 316.7C374.2 328.2 390.7 335 410.7 338.6C427.7 314.8 442.1 300.1 469 288C423.6 267.3 389.9 282.3 357.4 316.7ZM315.7 366.6C345.5 372.9 372 365.4 397.4 349.8C379.5 344.7 364 337.4 348.6 327.1C337.5 340.2 327 353.6 315.7 366.6ZM305.2 377.6C287.2 395.4 267.5 408.5 244.7 419.5C302.1 429.5 351 417.9 388.5 370.6C357.5 383 337.8 384.9 305.2 377.6Z"/><circle cx="350.8" cy="248.9" r="15.2"/></svg></h1>
 </header>
@@ -161,6 +161,15 @@ footer .up{font-weight:700;justify-self:start}
   <ul id="list" class="grid"></ul>
 </section>
 
+<section class="shows grid" id="sahneler">
+  <h2 data-en="Shows">Sahneler</h2>
+  <p class="intro"><span data-en="Nobody has a fixed instrument. The lineup, the instruments and the sound are rebuilt for every show. Pick a show and the birds land where they were that night: upper wires high, lower wires low.">Kimsenin sabit bir enstrümanı yok. Her sahnede kadro, enstrümanlar ve ses yeniden kuruluyor. Bir sahne seçin, kuşlar o geceki yerlerine konsun: üst teller tiz, alt teller pes.</span></p>
+  <div class="tabs" id="tabs"></div>
+  <div class="right">
+    <div class="stage" id="stage"></div>
+    <div class="under"><button id="playshow" aria-pressed="false" data-en="Play this show">Bu sahneyi çal</button><p id="rec"></p></div>
+  </div>
+</section>
 </main>
 
 <footer id="iletisim" class="grid">
@@ -199,8 +208,36 @@ const members=[
  {id:'u8',ad:'Azer',kus:'kumru',foto:'uyeler/azer.png'}
 ];
 
-// Açılıştaki diziliş: [üye id, tel]. Tel 1 en tiz, 5 en pes
-const shows=[{dizilim:[['rodi',4],['u2',1],['u3',2],['u4',3],['u5',5],['u6',4],['u7',2],['u8',3]]}];
+// Konuklar: yalnızca çaldıkları sahnede görünür, üyeler listesine girmez. Hepsi aynı konuk kuşuyla çizilir
+const guests=[
+ {id:'berker',ad:'Berker Banar'}
+];
+const people=[...members,...guests.map(g=>({...g,kus:'konuk'}))];
+
+// Açılıştaki teller: [üye id, tel]. Tel 1 en tiz, 5 en pes
+const opening=[['rodi',4],['u2',1],['u3',2],['u4',3],['u5',5],['u6',4],['u7',2],['u8',3]];
+
+/* SAHNELER: eskiden yeniye sıralı, yeni sahneyi en alta ekleyin. Bölüm son sahneyle açılır.
+   dizilim: [üye ya da konuk id, tel, o gece çaldığı]. Tel 1 en tiz, 5 en pes; bir telde en fazla 2 kişi.
+   O gece çalmayan üyeyi yazmayın.
+   akor: isteğe bağlı, beş telin frekansı. kayit: isteğe bağlı, kayıt bağlantısı.
+   Yeni tarih ve enstrümanların İngilizcesini aşağıdaki sözlüğe ekleyin. */
+const shows=[
+ {ad:'Replik',yer:'13 Eylül 2026 Pazar',kayit:'',akor:[622.25,466.16,392,261.63,155.56],dizilim:[
+  ['rodi',3,'Synthesizer'],['u3',2,'Elektro gitar'],['u5',4,'Davul'],['u6',1,'Trompet'],['u4',5,'Bas gitar']]},
+ {ad:'Replik',yer:'18 Ekim 2026 Pazar',kayit:'',akor:[659.25,493.88,392,246.94,164.81],dizilim:[
+  ['rodi',2,'Synthesizer'],['u5',5,'Bas gitar'],['u8',3,'Çello'],['u6',1,'Trompet'],['u7',4,'Davul']]},
+ {ad:'F Stop',yer:'12 Kasım 2026 Perşembe',kayit:'',akor:[587.33,440,349.23,261.63,174.61],dizilim:[
+  ['rodi',3,'Synthesizer'],['u2',3,'Synthesizer'],['u3',2,'Gitar'],['u5',5,'Bas gitar'],['u8',1,'Keman'],['u6',1,'Trompet'],['u7',4,'Davul']]},
+ {ad:'Eldem Sanat Alanı',yer:'12 Aralık 2026 Cumartesi',kayit:'',akor:[523.25,392,311.13,233.08,155.56],dizilim:[
+  ['rodi',4,'Synthesizer'],['u5',3,'Piyano'],['u6',1,'Trompet']]},
+ {ad:'Replik',yer:'27 Aralık 2026 Pazar',kayit:'',akor:[587.33,440,329.63,220,146.83],dizilim:[
+  ['rodi',3,'Synthesizer'],['u3',5,'Bas gitar'],['u5',2,'Elektro gitar'],['u6',1,'Trompet'],['berker',4,'Davul']]}
+];
+
+// Sahnelerdeki adların İngilizcesi; burada olmayan olduğu gibi kalır
+const sozluk={'13 Eylül 2026 Pazar':'Sunday 13 September 2026','18 Ekim 2026 Pazar':'Sunday 18 October 2026','12 Kasım 2026 Perşembe':'Thursday 12 November 2026','12 Aralık 2026 Cumartesi':'Saturday 12 December 2026','27 Aralık 2026 Pazar':'Sunday 27 December 2026','Keman':'Violin','Gitar':'Guitar','Elektro gitar':'Electric guitar','Bas gitar':'Bass guitar','Piyano':'Piano','Davul':'Drums','Çello':'Cello','Trompet':'Trumpet'};
+const S=s=>T(s,sozluk[s]);
 
 // Kuş çizimleri: daire, çeyrek daire ve üçgen. 100x100 kutu, ayaklar y=98'de
 // k: gövde, w: beyaz, r: kırmızı
@@ -213,6 +250,7 @@ const birds={
  balikcil:legs(36,47,68)+`<path class="k" d="M8 46H66A29 27 0 0 1 8 46ZM56 48V14H66V48Z"/><circle class="k" cx="65" cy="14" r="11"/><path class="k" d="M72 5 102 16 72 23Z"/><path class="w m" d="M22 46H52A15 15 0 0 1 22 46Z"/><circle class="w" cx="67" cy="12" r="3.6"/>`,
  karga:legs(48,60,78)+`<path class="k" d="M-6 92 42 30 84 30V42A42 42 0 0 1 42 84L10 98Z"/><circle class="k" cx="66" cy="30" r="19"/><path class="k" d="M80 15 104 32 80 43Z"/><path class="w m" d="M30 68 66 50 58 74Z"/><circle class="w" cx="72" cy="26" r="4.5"/>`,
  ibibik:legs(42,53,80)+`<path class="k" d="M26 58-6 84 6 95 42 82ZM30 56 50 34H75L68 66Z"/><circle class="k" cx="47" cy="62" r="22"/><circle class="k" cx="62" cy="36" r="14"/><path class="k" d="M72 29 101 41 72 43ZM50 34 22 14 41 16 38-2 54 9 62-6 70 26Z"/><path class="w m" d="M28 56H58V62H28ZM30 68H56V74H30Z"/><circle class="w" cx="66" cy="34" r="3.8"/>`,
+ konuk:legs(44,56,80)+`<path class="k" d="M4 8 26 2 50 50 26 66Z"/><circle class="k" cx="50" cy="60" r="25"/><circle class="k" cx="68" cy="37" r="16"/><path class="k" d="M81 29 104 31 82 42Z"/><path class="w m" d="M38 58H74A18 18 0 0 1 38 58Z"/><circle class="w" cx="73" cy="33" r="4.2"/>`,
  kumru:legs(42,54,76)+`<path class="k" d="M10 42H82A36 37 0 0 1 10 42ZM-8 42H20V60L-8 54Z"/><circle class="k" cx="68" cy="34" r="17"/><path class="k" d="M83 27 98 35 83 41Z"/><path class="w m" d="M22 48H58A18 18 0 0 1 22 48Z"/><circle class="w" cx="73" cy="30" r="4.5"/>`
 };
 
@@ -254,10 +292,10 @@ document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!e.targe
 const svg=document.getElementById('scene'),calm=matchMedia('(prefers-reduced-motion:reduce)');
 // Her telde kuşların konabileceği yerler (soldan sağa oran)
 const spots=[[.6,.84,.13],[.3,.7,.52],[.47,.88,.68],[.62,.78,.95],[.94,.8]];
-const byId=id=>members.findIndex(m=>m.id===id);
-const lineup=show=>show.dizilim.filter(d=>byId(d[0])>=0).map(([id,tel,cal])=>({m:byId(id),tel:tel-1,cal}));
+const byId=id=>people.findIndex(m=>m.id===id);
+const lineup=list=>list.filter(d=>byId(d[0])>=0).map(([id,tel,cal])=>({m:byId(id),tel:tel-1,cal}));
 const used=[0,0,0,0,0];
-const notes=lineup(shows[0]).map(d=>{const x=spots[d.tel][used[d.tel]++%spots[d.tel].length];return[x,d.tel,members[d.m].kus,x<.65?1:-1,d]});
+const notes=lineup(opening).map(d=>{const x=spots[d.tel][used[d.tel]++%spots[d.tel].length];return[x,d.tel,members[d.m].kus,x<.65?1:-1,d]});
 const names=[0,1,2,3,4];
 const amp=[0,0,0,0,0],at=[.5,.5,.5,.5,.5];
 const thick=[3,6,11,18,28]; // teller aşağı indikçe kalınlaşır, sesler pesleşir
@@ -356,12 +394,12 @@ function tone(base,m,rate=1,vel=1,soft=.05){
 }
 // Açılıştaki notaları sayfa boştayken sırayla hazırla
 async function warm(){
- try{audio();for(const n of [...notes])await make((shows[0].akor||DEF)[n[1]],n[4].m)}catch(e){}
+ try{audio();for(const n of [...notes])await make(DEF[n[1]],n[4].m)}catch(e){}
 }
 addEventListener('load',()=>setTimeout(warm,600));
 function pluck(k,rate,vel,soft){
  const i=notes[k][1];
- tone((shows[0].akor||DEF)[i],notes[k][4].m,rate,vel,soft);
+ tone(DEF[i],notes[k][4].m,rate,vel,soft);
  els[k].classList.add('on');setTimeout(()=>els[k]?.classList.remove('on'),1400);
  if(!calm.matches){amp[i]=Math.max(amp[i],15*(vel||1));at[i]=notes[k][0];if(!raf)raf=requestAnimationFrame(frame)}
 }
@@ -411,7 +449,7 @@ function compose(){
  let step=0,lastBird=-1;
  const sing=(n,vel)=>{
   // Notaya en yakın sesli kuşlardan biri söyler
-  const f=440*2**((n-69)/12),near=notes.map((x,k)=>[k,12*Math.log2(f/(shows[0].akor||DEF)[x[1]])]);
+  const f=440*2**((n-69)/12),near=notes.map((x,k)=>[k,12*Math.log2(f/DEF[x[1]])]);
   let c=near.filter(x=>Math.abs(x[1])<=5&&x[0]!==lastBird);
   if(!c.length)c=near.sort((a,b)=>Math.abs(a[1])-Math.abs(b[1])).slice(0,1);
   const[k,semi]=any(c);lastBird=k;pluck(k,2**(semi/12),vel,.2);
@@ -433,6 +471,47 @@ const wind=document.getElementById('wind');
 wind.addEventListener('click',()=>auto(wind,compose(),warm()));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 
+/* Sahneler: seçilen konserde kuşlar yeni yerlerine uçar */
+const stage=document.getElementById('stage'),tabs=document.getElementById('tabs'),playshow=document.getElementById('playshow');
+let cur=shows.length-1,line=[];
+const label=()=>tabs.innerHTML=shows.map((x,i)=>`<button data-i="${i}">${esc(S(x.ad))}<small>${esc(S(x.yer))}</small></button>`).join('');
+stage.innerHTML=thick.map(()=>'<i></i>').join('')+people.map((m,i)=>`<button class="sb away" data-m="${i}"><svg viewBox="0 0 100 100" aria-hidden="true">${birds[m.kus]||birds.serce}</svg><span><b>${esc(m.ad)}</b><em style="font-style:normal"></em></span></button>`).join('');
+const strings=[...stage.querySelectorAll('i')],sbs=[...stage.querySelectorAll('.sb')];
+function place(){
+ const w=stage.clientWidth;if(!w)return;
+ const cols=w>=820?4:w>=480?3:2,row=w>=480?108:92,size=w>=480?74:54,k=w>=480?1:.55,cw=w/cols;
+ stage.style.height=row*5+24+'px';
+ strings.forEach((el,i)=>{const t=thick[i]*k;el.style.height=t+'px';el.style.top=row*(i+1)-t/2+'px'});
+ const seen=[0,0,0,0,0],per=[0,0,0,0,0];line.forEach(d=>per[d.tel]++);
+ sbs.forEach((el,m)=>{
+  const d=line.find(x=>x.m===m),svgEl=el.firstElementChild;
+  svgEl.style.width=svgEl.style.height=el.style.height=size+'px';el.style.width=cw-10+'px';
+  el.classList.toggle('away',!d);el.style.transitionDelay=d?m*45+'ms':'';
+  if(!d){el.style.transform=`translate(${w*.7}px,${-row*1.5}px)`;return}
+  const n=seen[d.tel]++,gap=per[d.tel]===2&&cols===4?2:1,slot=((d.tel*(cols===3?2:3)+cur)%cols+n*gap)%cols;
+  el.style.transform=`translate(${slot*cw+6}px,${row*(d.tel+1)-thick[d.tel]*k/2-size*.98}px)`;
+ });
+}
+function pick(i){
+ cur=i;line=lineup(shows[i].dizilim);
+ [...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ line.forEach(d=>sbs[d.m].querySelector('em').textContent=S(d.cal));
+ const p=document.getElementById('rec'),url=shows[i].kayit||'';
+ p.textContent='';
+ if(/^https:\/\//.test(url)){const a=document.createElement('a');a.href=url;a.textContent=T('Kaydı dinle','Listen to the recording');p.append(a)}
+ place();
+}
+function sing(d){
+ tone((shows[cur].akor||DEF)[d.tel],d.m);
+ const el=sbs[d.m],st=strings[d.tel];
+ el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1400);
+ st.classList.remove('hum');void st.offsetWidth;st.classList.add('hum');
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});
+stage.addEventListener('click',e=>{const b=e.target.closest('.sb'),d=b&&line.find(x=>x.m===+b.dataset.m);if(d)sing(d)});
+playshow.addEventListener('click',()=>auto(playshow,scatter(()=>line.length,k=>sing(line[k]))));
+onLang.push(()=>{label();pick(cur)});
+const so=new ResizeObserver(place);so.observe(stage);
 const ro=new ResizeObserver(draw);ro.observe(svg);
 
 /* Dil düğmesi: her zaman öteki dili gösterir */
